@@ -15,10 +15,11 @@ Project home: <https://github.com/gaoptimize/PythonGuardian>
   `PYTHON_GUARDIAN_GROK` to `grok.exe`)
 - Signed-in Grok account (`grok login`) or `XAI_API_KEY`
 
-## Install (this folder only)
+## Install
 
 ```powershell
-cd grok-build
+git clone -b grok-build https://github.com/gaoptimize/PythonGuardian.git
+cd PythonGuardian
 .\Install-PythonGuardian.ps1
 ```
 
