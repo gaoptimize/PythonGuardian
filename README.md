@@ -4,6 +4,9 @@ Current-user Explorer commands for every `.py` and `.pyw` file on this machine.
 
 Project home and releases: <https://github.com/gaoptimize/PythonGuardian>
 
+The repository also contains a submission-ready skills-only PyGuard plugin for
+Codex under `plugin/pyguard`.
+
 ## Use
 
 Right-click a Python file, choose **Show more options**, then

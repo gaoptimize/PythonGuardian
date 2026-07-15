@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="PyGuard logo">
+  <rect width="1200" height="400" rx="64" fill="#173B57"/>
+  <g transform="translate(36 20) scale(.7)">
+    <path d="M256 40 456 112v149c0 131-79 209-200 257C135 470 56 392 56 261V112z" fill="#EAF4FA"/>
+    <path d="M256 86 410 142v119c0 98-54 162-154 205-100-43-154-107-154-205V142z" fill="#2C7DA0"/>
+    <path d="m142 277 69-69 35 35-35 35 35 35-35 35zM370 277l-69-69-35 35 35 35-35 35 35 35z" fill="#EAF4FA"/>
+    <rect x="226" y="254" width="60" height="47" rx="15" fill="#F4B942"/>
+  </g>
+  <text x="440" y="238" fill="#EAF4FA" font-family="Segoe UI, Arial, sans-serif" font-size="142" font-weight="700">PyGuard</text>
+  <text x="446" y="305" fill="#A9D6E5" font-family="Segoe UI, Arial, sans-serif" font-size="42">Python crash supervision</text>
+</svg>

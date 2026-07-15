@@ -1,0 +1,34 @@
+{
+  "name": "pyguard",
+  "version": "0.1.0",
+  "description": "Run and diagnose local Python programs with PyGuard supervision on Windows.",
+  "author": {
+    "name": "Thomas M. Schaefer",
+    "email": "Tom@6NowPossibleThings.ai",
+    "url": "https://github.com/gaoptimize"
+  },
+  "homepage": "https://github.com/gaoptimize/PythonGuardian",
+  "repository": "https://github.com/gaoptimize/PythonGuardian",
+  "license": "MIT",
+  "keywords": ["python", "windows", "debugging", "crash-analysis", "codex"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PyGuard",
+    "shortDescription": "Supervise and diagnose local Python programs",
+    "longDescription": "Run Python programs under local PyGuard supervision, preserve crash evidence, explain failures, and offer approval-gated repair workflows.",
+    "developerName": "Thomas M. Schaefer",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/gaoptimize/PythonGuardian",
+    "privacyPolicyURL": "https://github.com/gaoptimize/PythonGuardian/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/gaoptimize/PythonGuardian/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Run this Python program under PyGuard supervision.",
+      "Explain the most recent PyGuard failure.",
+      "Check whether PyGuard is installed correctly."
+    ],
+    "brandColor": "#173B57",
+    "composerIcon": "./assets/pyguard-mark.png",
+    "logo": "./assets/pyguard-logo.png"
+  }
+}

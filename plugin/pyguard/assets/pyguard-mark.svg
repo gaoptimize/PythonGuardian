@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PyGuard shield mark">
+  <rect width="512" height="512" rx="112" fill="#173B57"/>
+  <path d="M256 68 416 126v119c0 105-63 167-160 205C159 412 96 350 96 245V126z" fill="#EAF4FA"/>
+  <path d="M256 105 380 150v95c0 79-43 130-124 165-81-35-124-86-124-165v-95z" fill="#2C7DA0"/>
+  <path d="m164 258 55-55 28 28-28 28 28 28-28 28zM348 258l-55-55-28 28 28 28-28 28 28 28z" fill="#EAF4FA"/>
+  <rect x="232" y="240" width="48" height="38" rx="12" fill="#F4B942"/>
+</svg>

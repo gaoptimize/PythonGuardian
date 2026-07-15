@@ -1,0 +1,6 @@
+interface:
+  display_name: "PyGuard"
+  short_description: "Supervise and diagnose local Python programs"
+  default_prompt: "Use $pyguard to run this Python program under local crash supervision."
+policy:
+  allow_implicit_invocation: true

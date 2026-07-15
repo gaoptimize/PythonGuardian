@@ -28,7 +28,7 @@ $files = @(
     'Uninstall-PythonGuardian.ps1', 'Remove-PythonGuardianFiles.ps1',
     'Build-Release.ps1', 'requirements-build.txt', 'test_python_arg_launcher.py',
     'LICENSE', 'README.md', 'readme.txt', 'CHANGELOG.md', 'CONTRIBUTING.md',
-    'RELEASE_NOTES.md', 'SECURITY.md', 'PRIVACY.md',
+    'RELEASE_NOTES.md', 'SECURITY.md', 'PRIVACY.md', 'TERMS.md',
     'THIRD_PARTY_NOTICES.txt', 'VERSION', '.gitignore', '.gitattributes'
 )
 foreach ($name in $files) {
