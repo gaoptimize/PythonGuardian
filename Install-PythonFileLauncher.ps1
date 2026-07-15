@@ -35,11 +35,11 @@ foreach ($shimName in 'PyGuard.cmd', 'pyguardian.cmd') {
     New-Item -ItemType Directory -Path $shimRoot -Force | Out-Null
     if (Test-Path -LiteralPath $shimPath -PathType Leaf) {
         $existing = Get-Content -Raw -LiteralPath $shimPath
-        if ($existing -notmatch '(?m)^:: Python Guardian 0\.1\.0\s*$') {
+        if ($existing -notmatch '(?m)^:: Python Guardian \d+\.\d+\.\d+\s*$') {
             throw "Command shim already exists and was not created by Guardian: $shimPath"
         }
     }
-    $shim = "@echo off`r`n:: Python Guardian 0.1.0`r`n`"$guardianPythonw`" `"$pyguard`" %*`r`n"
+    $shim = "@echo off`r`n:: Python Guardian 0.2.0`r`n`"$guardianPythonw`" `"$pyguard`" %*`r`n"
     # Use console Python so CLI output remains visible.
     $shim = $shim.Replace('pythonw.exe', 'python.exe')
     Set-Content -LiteralPath $shimPath -Value $shim -Encoding ASCII -NoNewline
@@ -77,7 +77,7 @@ if (-not $Uninstall -and -not (Test-Path -LiteralPath $guardianPythonw -PathType
 
 $verbs = @(
     @{ Name = 'PythonArgLauncher'; Label = 'Run Python with arguments…'; Arguments = '"%1"' },
-    @{ Name = 'PythonGuardian'; Label = 'Run under Codex supervision…'; Arguments = '--supervised "%1"' }
+    @{ Name = 'PythonGuardian'; Label = 'Run under Grok Build supervision…'; Arguments = '--supervised "%1"' }
 )
 foreach ($extension in '.py', '.pyw') {
     foreach ($definition in $verbs) {
@@ -119,7 +119,7 @@ if ($Uninstall) {
 } else {
     Write-Output 'Installed both Python launcher verbs for .py and .pyw files.'
     Write-Output '  Run Python with arguments…'
-    Write-Output '  Run under Codex supervision…'
+    Write-Output '  Run under Grok Build supervision…'
     Write-Output "Launcher: $launcher"
     Write-Output 'Windows 11 location: right-click -> Show more options.'
     Write-Output 'PowerShell command: PyGuard your_script.py'

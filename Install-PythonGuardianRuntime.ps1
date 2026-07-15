@@ -1,4 +1,4 @@
-<# Build the dedicated, non-global Python Guardian Codex runtime. #>
+<# Build the dedicated, non-global Python Guardian runtime and verify Grok Build. #>
 [CmdletBinding()]
 param([string]$Python)
 
@@ -33,11 +33,41 @@ if (-not (Test-Path -LiteralPath (Join-Path $runtime 'Scripts\python.exe'))) {
 }
 $runtimePython = Join-Path $runtime 'Scripts\python.exe'
 
-# SDK b3 pins an older CLI, but gpt-5.6-sol rejects it. CLI 0.144.4 has been
-# exercised against the b3 app-server protocol by the Guardian integration test.
-& $runtimePython -m pip install 'openai-codex==0.1.0b3'
-if ($LASTEXITCODE) { throw 'Could not install the OpenAI Codex Python SDK.' }
-& $runtimePython -m pip install --upgrade --no-deps 'openai-codex-cli-bin==0.144.4'
-if ($LASTEXITCODE) { throw 'Could not install the compatible Codex CLI runtime.' }
-& $runtimePython -c "from openai_codex import Codex, CodexConfig; print('Guardian Codex SDK import: OK')"
+# Guardian no longer bundles OpenAI Codex. Supervision uses the machine's Grok Build CLI.
+$grok = $null
+if ($env:PYTHON_GUARDIAN_GROK -and (Test-Path -LiteralPath $env:PYTHON_GUARDIAN_GROK -PathType Leaf)) {
+    $grok = $env:PYTHON_GUARDIAN_GROK
+} elseif ($env:GROK_CLI_PATH -and (Test-Path -LiteralPath $env:GROK_CLI_PATH -PathType Leaf)) {
+    $grok = $env:GROK_CLI_PATH
+} else {
+    $onPath = Get-Command grok.exe -ErrorAction SilentlyContinue
+    if (-not $onPath) { $onPath = Get-Command grok -ErrorAction SilentlyContinue }
+    if ($onPath) { $grok = $onPath.Source }
+}
+if (-not $grok) {
+    $defaultGrok = Join-Path $env:USERPROFILE '.grok\bin\grok.exe'
+    if (Test-Path -LiteralPath $defaultGrok -PathType Leaf) { $grok = $defaultGrok }
+}
+if (-not $grok) {
+    throw @(
+        'Grok Build CLI was not found.',
+        'Install Grok Build, ensure `grok` is on PATH, sign in (`grok login`),',
+        'or set PYTHON_GUARDIAN_GROK to the full path of grok.exe, then re-run this installer.'
+    ) -join ' '
+}
+
+Push-Location $PSScriptRoot
+try {
+    & $runtimePython -c "import guardian_grok; print('Guardian Grok adapter import: OK')"
+    if ($LASTEXITCODE) { throw 'Could not import guardian_grok from the Guardian runtime.' }
+} finally {
+    Pop-Location
+}
+$grokVersion = & $grok --version 2>&1 | Out-String
+if ($LASTEXITCODE) {
+    Write-Warning "Grok was found at $grok but --version returned exit $LASTEXITCODE"
+} else {
+    Write-Output ("Grok Build CLI: {0}" -f $grokVersion.Trim())
+}
+Write-Output "Grok Build path: $grok"
 Write-Output "Python Guardian runtime ready: $runtime"

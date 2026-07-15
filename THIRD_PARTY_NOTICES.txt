@@ -3,28 +3,25 @@ PYTHON GUARDIAN - THIRD-PARTY NOTICES
 
 Python Guardian's own source is released under the MIT License.
 
-The installer obtains the following packages from Python Package Index. They
-are not relicensed by Python Guardian:
+Runtime dependencies
+--------------------
+Python Guardian does not pip-install an AI agent SDK into its private venv.
+Supervised analysis invokes the machine-local Grok Build CLI (`grok`), which
+must be installed separately by the user.
 
-OpenAI Codex Python SDK (openai-codex 0.1.0b3)
-OpenAI Codex CLI runtime (openai-codex-cli-bin 0.144.4)
-Copyright OpenAI and contributors. Licensed under Apache License 2.0.
-https://github.com/openai/codex
-
-Pydantic and its Python dependencies
-Copyright their respective authors. Pydantic is licensed under the MIT License.
-https://github.com/pydantic/pydantic
+Grok Build (xAI)
+Copyright xAI and contributors. Licensed under the terms provided with the
+Grok Build distribution. Users are responsible for complying with the xAI
+service terms applicable to their own Grok account.
+https://x.ai/
 
 Python
 Copyright Python Software Foundation and contributors. Python is not bundled;
 an existing Python 3.10 or newer installation is used to create a dedicated
 virtual environment. https://www.python.org/psf/license/
 
-Complete installed package metadata remains available inside
-guardian_venv\Lib\site-packages. Users are responsible for complying with the
-OpenAI service terms applicable to their own Codex account.
-
 Build tooling
+-------------
 The setup executable is produced with PyInstaller 6.21.0. PyInstaller is
 licensed under GPL-2.0-or-later with its special bootloader exception, which
 permits distributing the resulting executable under the application's license.

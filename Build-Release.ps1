@@ -21,15 +21,15 @@ foreach ($target in $buildRoot, $distRoot) {
 New-Item -ItemType Directory -Path $payloadRoot | Out-Null
 
 $files = @(
-    'guardian_client.py', 'guardian_common.py', 'guardian_ctl.py', 'guardian_panic.py',
-    'guardian_report_viewer.pyw', 'python_arg_launcher.pyw', 'python_console_runner.py',
-    'python_guardian_broker.pyw', 'pyguard.py', 'Install-PythonFileLauncher.ps1',
-    'Install-PythonGuardianRuntime.ps1', 'Install-PythonGuardian.ps1',
-    'Uninstall-PythonGuardian.ps1', 'Remove-PythonGuardianFiles.ps1',
-    'Build-Release.ps1', 'requirements-build.txt', 'test_python_arg_launcher.py',
-    'LICENSE', 'README.md', 'readme.txt', 'CHANGELOG.md', 'CONTRIBUTING.md',
-    'RELEASE_NOTES.md', 'SECURITY.md', 'PRIVACY.md',
-    'THIRD_PARTY_NOTICES.txt', 'VERSION', '.gitignore', '.gitattributes'
+    'guardian_client.py', 'guardian_common.py', 'guardian_ctl.py', 'guardian_grok.py',
+    'guardian_panic.py', 'guardian_report_viewer.pyw', 'python_arg_launcher.pyw',
+    'python_console_runner.py', 'python_guardian_broker.pyw', 'pyguard.py',
+    'Install-PythonFileLauncher.ps1', 'Install-PythonGuardianRuntime.ps1',
+    'Install-PythonGuardian.ps1', 'Uninstall-PythonGuardian.ps1',
+    'Remove-PythonGuardianFiles.ps1', 'Build-Release.ps1', 'requirements-build.txt',
+    'test_python_arg_launcher.py', 'LICENSE', 'README.md', 'readme.txt',
+    'CHANGELOG.md', 'CONTRIBUTING.md', 'RELEASE_NOTES.md', 'SECURITY.md',
+    'PRIVACY.md', 'THIRD_PARTY_NOTICES.txt', 'VERSION', '.gitignore', '.gitattributes'
 )
 foreach ($name in $files) {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $payloadRoot

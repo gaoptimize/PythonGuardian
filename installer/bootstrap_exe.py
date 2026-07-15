@@ -14,6 +14,25 @@ def resource(name: str) -> Path:
     return Path(getattr(sys, "_MEIPASS", Path(__file__).parent)) / name
 
 
+def package_archive() -> Path:
+    meipass = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
+    matches = sorted(meipass.glob("PythonGuardian-*.zip"))
+    if not matches:
+        # Development / fallback layout.
+        fallback = resource("PythonGuardian-0.2.0.zip")
+        if fallback.is_file():
+            return fallback
+        raise FileNotFoundError("Embedded PythonGuardian package ZIP was not found")
+    return matches[0]
+
+
+def package_version(archive: Path) -> str:
+    name = archive.stem  # PythonGuardian-0.2.0
+    if name.startswith("PythonGuardian-"):
+        return name[len("PythonGuardian-"):]
+    return "0.2.0"
+
+
 def safe_extract(archive: Path, destination: Path) -> None:
     root = destination.resolve()
     with zipfile.ZipFile(archive) as bundle:
@@ -25,10 +44,15 @@ def safe_extract(archive: Path, destination: Path) -> None:
 
 
 def main() -> int:
+    try:
+        archive = package_archive()
+    except FileNotFoundError:
+        archive = None
+    version = package_version(archive) if archive else "0.2.0"
+
     if "--verify" in sys.argv:
-        archive = resource("PythonGuardian-0.1.0.zip")
         license_path = resource("LICENSE")
-        if not archive.is_file() or not license_path.is_file():
+        if archive is None or not archive.is_file() or not license_path.is_file():
             print("Installer verification failed: embedded resources are missing.")
             return 1
         with tempfile.TemporaryDirectory(prefix="PythonGuardianVerify-") as temporary:
@@ -37,24 +61,31 @@ def main() -> int:
             if len(list(stage.rglob("Install-PythonGuardian.ps1"))) != 1:
                 print("Installer verification failed: payload is incomplete.")
                 return 1
+            if len(list(stage.rglob("guardian_grok.py"))) != 1:
+                print("Installer verification failed: Grok adapter is missing.")
+                return 1
         print("Python Guardian installer verification: OK")
         return 0
-    os.system("title Python Guardian 0.1.0 Setup")
+
+    if archive is None or not archive.is_file():
+        print("Installer package is missing.")
+        return 1
+
+    os.system(f"title Python Guardian {version} Setup")
     root = Tk()
     root.withdraw()
-    license_text = resource("LICENSE").read_text(encoding="utf-8")
     accepted = messagebox.askyesno(
-        "Python Guardian 0.1.0",
+        f"Python Guardian {version}",
         "Install Python Guardian for the current Windows user?\n\n"
         "Copyright (c) 2026 Thomas M. Schaefer\n"
-        "Built with OpenAI Codex.\n\n"
+        "Supervised analysis powered by Grok Build (xAI).\n\n"
         "This freeware is provided under the MIT License and WITHOUT WARRANTY. "
-        "The complete license is included in the installation.\n\nContinue?",
+        "The complete license is included in the installation.\n\n"
+        "Grok Build must already be installed on this machine.\n\nContinue?",
         parent=root,
     )
     if not accepted:
         return 2
-    archive = resource("PythonGuardian-0.1.0.zip")
     powershell = Path(os.environ["SystemRoot"]) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
     try:
         with tempfile.TemporaryDirectory(prefix="PythonGuardianInstall-") as temporary:
@@ -63,8 +94,8 @@ def main() -> int:
             installers = list(stage.rglob("Install-PythonGuardian.ps1"))
             if len(installers) != 1:
                 raise RuntimeError("The installer payload is incomplete or ambiguous.")
-            print("Python Guardian 0.1.0 Setup")
-            print("The dedicated Codex runtime will now be installed.\n")
+            print(f"Python Guardian {version} Setup")
+            print("The Guardian runtime will now be installed (Grok Build required).\n")
             result = subprocess.run([
                 str(powershell), "-NoProfile", "-ExecutionPolicy", "Bypass",
                 "-File", str(installers[0]),
@@ -77,7 +108,7 @@ def main() -> int:
     messagebox.showinfo(
         "Python Guardian",
         "Installation complete.\n\nRight-click a Python file, choose Show more options, "
-        "then Run under Codex supervision…",
+        "then Run under Grok Build supervision…",
         parent=root,
     )
     return 0

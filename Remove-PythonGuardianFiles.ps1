@@ -9,9 +9,13 @@ $target = [System.IO.Path]::GetFullPath($InstallRoot)
 $marker = Join-Path $target '.python-guardian-install'
 $root = [System.IO.Path]::GetPathRoot($target)
 $profile = [System.IO.Path]::GetFullPath($env:USERPROFILE)
+$markerText = if (Test-Path -LiteralPath $marker -PathType Leaf) {
+    (Get-Content -Raw -LiteralPath $marker).Trim()
+} else {
+    ''
+}
 if ($target -eq $root -or $target -eq $profile -or
-    -not (Test-Path -LiteralPath $marker -PathType Leaf) -or
-    (Get-Content -Raw -LiteralPath $marker).Trim() -ne 'PythonGuardian 0.1.0') {
+    $markerText -notmatch '^PythonGuardian \d+\.\d+\.\d+$') {
     throw "Refusing unsafe cleanup target: $target"
 }
 Remove-Item -LiteralPath $target -Recurse -Force
