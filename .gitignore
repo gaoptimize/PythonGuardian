@@ -1,0 +1,10 @@
+guardian_venv/
+__pycache__/
+_test_artifacts/
+_install_test/
+build/
+dist/
+build_tools/
+public_repo/
+PyGuard.cmd
+pyguardian.cmd

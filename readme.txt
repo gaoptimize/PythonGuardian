@@ -1,0 +1,121 @@
+PYTHON GUARDIAN 0.1.0 - MINI USER'S MANUAL
+==========================================
+
+Copyright (c) 2026 Thomas M. Schaefer (Tom@6NowPossibleThings.ai)
+Built with OpenAI Codex. Released under the MIT License.
+Project home: https://github.com/gaoptimize/PythonGuardian
+
+WHAT IT DOES
+------------
+Python Guardian adds two commands to every .py and .pyw file in Windows 11:
+
+  Run Python with arguments...
+  Run under Codex supervision...
+
+The first command presents a form for common Python arguments and runs the
+program normally. The supervised command asks Codex for a read-only preflight,
+runs the program, preserves crash evidence, and explains unexpected failures.
+
+If a failure occurs, Guardian offers:
+
+  Try a bounded repair - Codex edits isolated copies, Guardian validates and
+  checkpoints the changes, and you decide whether to retry or undo.
+
+  Work with Codex - opens an interactive Codex window with the crash report and
+  project already identified.
+
+REQUIREMENTS
+------------
+  * Windows 11 (64-bit)
+  * Python 3.10 or newer from python.org
+  * Internet access during installation
+  * An OpenAI account authorized to use Codex
+
+INSTALLING THE EXE
+------------------
+1. Double-click PythonGuardian-0.1.0-Setup.exe.
+2. Windows may warn that the unsigned freeware publisher is unknown. Verify the
+   SHA-256 checksum supplied with the download before continuing.
+3. The installer creates a private Python environment and downloads the pinned
+   Codex components. It does not change your global Python packages.
+4. Sign in to Codex if prompted when you first use supervision.
+
+INSTALLING FROM THE ZIP
+-----------------------
+1. Extract the entire ZIP to a temporary folder.
+2. Right-click Install-PythonGuardian.ps1 and choose Run with PowerShell, or run:
+
+     powershell -ExecutionPolicy Bypass -File .\Install-PythonGuardian.ps1
+
+3. The default installation is:
+
+     %LOCALAPPDATA%\Programs\PythonGuardian
+
+USING GUARDIAN
+--------------
+1. Right-click a Python file.
+2. Choose Show more options.
+3. Select Run under Codex supervision...
+4. Review Codex's preflight and enter any required arguments.
+5. Choose Run under supervision.
+
+Guardian keeps one background broker for all runs. It does not start a new
+Codex broker every time. Reports are stored in:
+
+  %LOCALAPPDATA%\PythonGuardian\jobs
+
+POWERSHELL / COMMAND-LINE USE
+-----------------------------
+The installer adds the PyGuard command for developers, scripts, and other AI
+agents:
+
+  PyGuard .\program.py
+  PyGuard --yes .\program.py --input data.csv
+  PyGuard --no-preflight --detach .\long_job.py
+
+The default command displays a Codex preflight and asks before running. --yes
+approves non-interactively. --no-preflight starts immediately. --detach returns
+after queueing instead of waiting for the outcome. Arguments after the Python
+filename are passed unchanged to the program. Run PyGuard --help for all flags.
+
+The lowercase command pyguardian is an equivalent alias.
+
+PRIVACY AND SAFETY
+------------------
+Crash reports can contain traceback text, filenames, console output, and a
+redacted sample of local variables. Guardian removes locals whose names look
+like credentials, but no automatic filter is perfect. Review evidence before
+sharing it with another person.
+
+Preflight and diagnosis are read-only. Repair requires an explicit click. A
+repair cannot use the network, install dependencies, edit databases, publish,
+or access files outside its isolated workspace. Applied repairs retain an undo
+checkpoint.
+
+UNINSTALLING
+------------
+Open Windows Settings > Apps > Installed apps, find Python Guardian, and choose
+Uninstall. Job reports are retained in %LOCALAPPDATA%\PythonGuardian so an
+uninstall does not silently destroy evidence. That folder may be deleted later
+if you no longer need it.
+
+TROUBLESHOOTING
+---------------
+No right-click command:
+  Restart File Explorer, then look under Show more options.
+
+Codex cannot start:
+  Open PowerShell in the installation folder and run:
+  .\guardian_venv\Scripts\python.exe .\guardian_ctl.py status
+
+Python not found during installation:
+  Install 64-bit Python 3.10+ from python.org and enable the Python launcher.
+
+Repair was refused:
+  This is intentional when Guardian cannot prove a narrow, safe correction.
+  Choose Work with Codex to investigate interactively.
+
+NO WARRANTY
+-----------
+This is free software provided "AS IS", without warranty. See LICENSE for the
+complete MIT License.

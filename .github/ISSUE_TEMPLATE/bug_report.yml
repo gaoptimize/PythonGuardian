@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible Python Guardian problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve Python Guardian. Remove secrets and personal data from reports and logs before attaching them.
+  - type: input
+    id: version
+    attributes:
+      label: Python Guardian version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or Explorer action and the smallest safe example that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include sanitized Guardian output or a sanitized report if available.
+    validations:
+      required: true
