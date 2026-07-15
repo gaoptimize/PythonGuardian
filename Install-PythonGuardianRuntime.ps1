@@ -33,7 +33,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $runtime 'Scripts\python.exe'))) {
 }
 $runtimePython = Join-Path $runtime 'Scripts\python.exe'
 
-# Guardian no longer bundles OpenAI Codex. Supervision uses the machine's Grok Build CLI.
+# Supervision uses the machine's Grok Build CLI (not pip-installed into this venv).
 $grok = $null
 if ($env:PYTHON_GUARDIAN_GROK -and (Test-Path -LiteralPath $env:PYTHON_GUARDIAN_GROK -PathType Leaf)) {
     $grok = $env:PYTHON_GUARDIAN_GROK

@@ -1,13 +1,14 @@
 # Python Guardian 0.2.0
 
-Grok Build supervision replaces the OpenAI Codex integration.
+Grok Build supervision for Python Guardian on Windows 11.
 
 ## Highlights
 
 - Read-only preflight and crash postmortems run through Grok Build headless mode
 - Bounded repair still uses isolated copies, compile checks, checkpoints, and undo
 - **Work with Grok Build…** opens an interactive Grok session on the project
-- Installer verifies a local Grok Build CLI instead of bundling Codex packages
+- Installer verifies a local Grok Build CLI; the Guardian venv stays free of
+  third-party agent SDKs
 
 ## Requirements
 

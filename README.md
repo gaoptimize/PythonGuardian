@@ -1,9 +1,9 @@
 # Python Guardian for Windows 11 (Grok Build branch)
 
 This is the **`grok-build` branch**: Python Guardian with **Grok Build** (xAI)
-supervision instead of OpenAI Codex.
+supervision.
 
-- **`main`** — original Codex-based product  
+- **`main`** — original product line  
 - **`grok-build`** (this branch) — same Guardian workflow, powered by Grok Build  
 
 Project home: <https://github.com/gaoptimize/PythonGuardian>
@@ -24,8 +24,10 @@ cd PythonGuardian
 ```
 
 That installs for the current Windows user (default location
-`%LOCALAPPDATA%\Programs\PythonGuardian`) using the Grok Build runtime check.
-It does **not** pip-install OpenAI Codex packages.
+`%LOCALAPPDATA%\Programs\PythonGuardian`). The installer creates a private
+Python environment for the Guardian broker and verifies that Grok Build is
+available on the machine. No separate AI agent packages are pip-installed into
+the Guardian venv.
 
 ## Use
 
@@ -48,26 +50,26 @@ Crash response options:
 
 Jobs and evidence still live under `%LOCALAPPDATA%\PythonGuardian`.
 
-## How this differs from `main` (Codex)
+## How this branch works
 
-| Concern | `main` (Codex) | `grok-build` (this branch) |
-|---------|----------------|----------------------------|
-| Agent | `openai-codex` SDK + CLI | Local `grok` headless / TUI |
-| Runtime install | pip-installs Codex packages | Verifies Grok Build is present |
-| Preflight / postmortem | Codex threads | `grok --prompt-file` + tool allowlists |
-| Repair | Codex workspace-write thread | Grok headless in isolated workspace |
-| Interactive handoff | `codex.exe` | `grok` TUI |
-| IPC names | `PythonGuardianCodex*` | `PythonGuardianGrok*` |
+| Concern | Behavior on `grok-build` |
+|---------|--------------------------|
+| Agent | Local Grok Build CLI (`grok`) |
+| Runtime install | Private broker venv + Grok Build path check |
+| Preflight / postmortem | Headless `grok --prompt-file` with read-only tool allowlists |
+| Repair | Headless Grok in an isolated workspace, then Guardian validation |
+| Interactive handoff | Grok Build TUI |
+| IPC names | `PythonGuardianGrok*` |
 
-Do not install both branches on the same machine at once without uninstalling
-one first (pipe/mutex names differ, but the default install directory is the same).
+Do not install both `main` and `grok-build` on the same machine at once without
+uninstalling one first (pipe/mutex names differ, but the default install
+directory is the same).
 
 ## Limits
 
-Same Guardian safety model as the main product: diagnosis is read-only; repair
-requires explicit confirmation and stays project-scoped with undo. Grok tool
-allowlists approximate Codex sandbox modes; they are not a bit-for-bit protocol
-port.
+Diagnosis is read-only. Repair requires explicit confirmation and stays
+project-scoped with undo. Grok tool allowlists enforce the repair boundary;
+Guardian still owns checkpoints, compile checks, and apply/undo.
 
 ## Author and license
 

@@ -1,7 +1,7 @@
 """Grok Build CLI adapter for Python Guardian supervised turns.
 
-Replaces the OpenAI Codex app-server SDK with Grok Build headless mode
-(`grok -p` / `--prompt-file`). Project-scoped continuity uses session resume
+Uses Grok Build headless mode (`grok -p` / `--prompt-file`) for preflight,
+postmortem, and bounded repair. Project-scoped continuity uses session resume
 IDs stored by the broker; interactive handoff launches the Grok TUI.
 """
 from __future__ import annotations
