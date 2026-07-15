@@ -48,10 +48,10 @@ Crash response options:
 
 Jobs and evidence still live under `%LOCALAPPDATA%\PythonGuardian`.
 
-## How this differs from the root (Codex) tree
+## How this differs from `main` (Codex)
 
-| Concern | Root (Codex) | This folder (Grok Build) |
-|---------|--------------|---------------------------|
+| Concern | `main` (Codex) | `grok-build` (this branch) |
+|---------|----------------|----------------------------|
 | Agent | `openai-codex` SDK + CLI | Local `grok` headless / TUI |
 | Runtime install | pip-installs Codex packages | Verifies Grok Build is present |
 | Preflight / postmortem | Codex threads | `grok --prompt-file` + tool allowlists |
@@ -59,9 +59,8 @@ Jobs and evidence still live under `%LOCALAPPDATA%\PythonGuardian`.
 | Interactive handoff | `codex.exe` | `grok` TUI |
 | IPC names | `PythonGuardianCodex*` | `PythonGuardianGrok*` |
 
-Do not mix root and `grok-build` installs on the same machine without
-uninstalling one first (pipe/mutex names differ, but the install directory is
-the same by default).
+Do not install both branches on the same machine at once without uninstalling
+one first (pipe/mutex names differ, but the default install directory is the same).
 
 ## Limits
 
