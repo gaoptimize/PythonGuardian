@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Run and diagnose local Python programs with PyGuard supervision on Windows.",
   "author": {
-    "name": "Thomas M. Schaefer",
+    "name": "Thomas M. Schaefer — 6 Now Possible Things",
     "email": "Tom@6NowPossibleThings.ai",
     "url": "https://github.com/gaoptimize"
   },
@@ -16,7 +16,7 @@
     "displayName": "PyGuard",
     "shortDescription": "Supervise and diagnose local Python programs",
     "longDescription": "Run Python programs under local PyGuard supervision, preserve crash evidence, explain failures, and offer approval-gated repair workflows.",
-    "developerName": "Thomas M. Schaefer",
+    "developerName": "Thomas M. Schaefer — 6 Now Possible Things",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Write"],
     "websiteURL": "https://github.com/gaoptimize/PythonGuardian",

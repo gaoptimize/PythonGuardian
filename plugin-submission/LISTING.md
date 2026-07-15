@@ -2,7 +2,9 @@
 
 ## Publisher
 
-Thomas M. Schaefer — Tom@6NowPossibleThings.ai
+Thomas M. Schaefer — 6 Now Possible Things
+
+Sole proprietor; Tom@6NowPossibleThings.ai
 
 ## Short description
 
@@ -35,4 +37,3 @@ untrusted, and keeps evidence on the user's Windows computer.
 1. Run this Python program under PyGuard supervision.
 2. Explain the most recent PyGuard failure.
 3. Check whether PyGuard is installed correctly.
-

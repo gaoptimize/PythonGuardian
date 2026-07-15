@@ -11,5 +11,6 @@ Supervision and crash analysis do not establish that a program is safe.
 Use of OpenAI Codex or ChatGPT is governed separately by the terms applicable
 to the user's OpenAI account. GitHub downloads are governed by GitHub's terms.
 
-Support and security contact: Tom@6NowPossibleThings.ai.
+Publisher: Thomas M. Schaefer — 6 Now Possible Things, sole proprietor.
 
+Support and security contact: Tom@6NowPossibleThings.ai.

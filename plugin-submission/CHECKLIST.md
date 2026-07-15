@@ -15,7 +15,8 @@
 ## Publisher actions required in OpenAI Platform
 
 - [ ] Select the publishing organization.
-- [ ] Verify Thomas M. Schaefer as an individual publisher, or verify the business identity that will own the listing.
+- [ ] Verify Thomas M. Schaefer as the individual publisher.
+- [x] Public developer presentation selected: Thomas M. Schaefer — 6 Now Possible Things.
 - [ ] Confirm the submitter has Apps Management: Write permission.
 - [ ] Confirm initial country availability; United States is the prepared default.
 - [ ] Review and accept the policy attestations.
