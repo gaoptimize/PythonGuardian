@@ -6,8 +6,12 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $installRoot = [System.IO.Path]::GetFullPath($PSScriptRoot)
 $marker = Join-Path $installRoot '.python-guardian-install'
-if (-not (Test-Path -LiteralPath $marker -PathType Leaf) -or
-    (Get-Content -Raw -LiteralPath $marker).Trim() -ne 'PythonGuardian 0.1.0') {
+$markerText = if (Test-Path -LiteralPath $marker -PathType Leaf) {
+    (Get-Content -Raw -LiteralPath $marker).Trim()
+} else {
+    ''
+}
+if ($markerText -notmatch '^PythonGuardian \d+\.\d+\.\d+$') {
     throw "Refusing to uninstall: installation marker is missing from $installRoot"
 }
 

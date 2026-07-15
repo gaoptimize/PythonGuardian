@@ -406,7 +406,7 @@ class Launcher:
                       foreground="#8a5500", wraplength=860).pack(anchor="w", pady=(0, 6))
 
         if self.supervised:
-            guardian_frame = ttk.LabelFrame(outer, text="Codex read-only preflight", padding=6)
+            guardian_frame = ttk.LabelFrame(outer, text="Claude Code read-only preflight", padding=6)
             guardian_frame.pack(fill="x", pady=(2, 8))
             self.guardian_text = tk.Text(guardian_frame, height=8, wrap="word", background="#f4f4f4")
             self.guardian_text.pack(fill="x")
@@ -573,7 +573,7 @@ class Launcher:
             messagebox.showinfo(
                 self.app_title,
                 f"Guardian accepted job {response['job_id']}.\n\n"
-                "The script will run in a console. If it fails, Codex will open a copyable postmortem.",
+                "The script will run in a console. If it fails, Claude Code will open a copyable postmortem.",
             )
             self.root.destroy()
         try:

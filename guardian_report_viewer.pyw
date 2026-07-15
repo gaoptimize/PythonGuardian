@@ -1,4 +1,4 @@
-"""Crash-response window: evidence, bounded repair, or interactive Codex handoff."""
+"""Crash-response window: evidence, bounded repair, or interactive Claude handoff."""
 from __future__ import annotations
 
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 from guardian_client import repair_status, retry_job, start_repair, undo_repair
-from guardian_common import CODEX_CLI_PATH
+from guardian_claude import ClaudeUnavailable, interactive_command, resolve_claude_cli
 
 
 class CrashWindow:
@@ -30,7 +30,7 @@ class CrashWindow:
         ttk.Label(heading, text="Well, that could have gone better.",
                   font=("Segoe UI", 16, "bold")).pack(anchor="w")
         ttk.Label(heading, text=(
-            "Guardian preserved the evidence and asked Codex what happened. "
+            "Guardian preserved the evidence and asked Claude Code what happened. "
             "Nothing will be changed unless you choose a repair."
         ), foreground="#555555", wraplength=980).pack(anchor="w", pady=(3, 0))
 
@@ -54,7 +54,7 @@ class CrashWindow:
         self.repair_button = ttk.Button(buttons, text="Try a bounded repair…",
                                         command=self.start_bounded_repair)
         self.repair_button.pack(side="right")
-        ttk.Button(buttons, text="Work with Codex…", command=self.open_codex).pack(
+        ttk.Button(buttons, text="Work with Claude Code…", command=self.open_claude).pack(
             side="right", padx=8)
         ttk.Button(buttons, text="Leave unchanged", command=self.root.destroy).pack(side="right")
 
@@ -66,7 +66,7 @@ class CrashWindow:
     def start_bounded_repair(self) -> None:
         approved = messagebox.askyesno(
             "Python Guardian — bounded repair",
-            "Guardian will let Codex plan a minimal repair, edit only isolated copies of "
+            "Guardian will let Claude Code plan a minimal repair, edit only isolated copies of "
             "the approved project files, compile-check them, then apply them with an undo "
             "checkpoint.\n\nNo network, dependency installation, database access, publishing, "
             "or automatic rerun is allowed. Continue?",
@@ -75,7 +75,7 @@ class CrashWindow:
         if not approved:
             return
         self.repair_button.configure(state="disabled")
-        self.status.set("Codex is planning a bounded repair…")
+        self.status.set("Claude Code is planning a bounded repair…")
         try:
             response = start_repair(self.job_id)
             if not response.get("ok"):
@@ -96,8 +96,8 @@ class CrashWindow:
             return
         phase = state.get("status")
         messages = {
-            "planning": "Codex is identifying the smallest safe repair…",
-            "repairing": "Codex is editing isolated copies; your project is still untouched…",
+            "planning": "Claude Code is identifying the smallest safe repair…",
+            "repairing": "Claude Code is editing isolated copies; your project is still untouched…",
             "applying": "Validation passed; Guardian is applying checkpointed changes…",
         }
         if phase in messages:
@@ -135,26 +135,26 @@ class CrashWindow:
         self.status.set("Guardian left the project unchanged.")
         messagebox.showerror("Python Guardian — repair stopped", error, parent=self.root)
 
-    def open_codex(self) -> None:
-        if not CODEX_CLI_PATH.is_file():
-            messagebox.showerror("Python Guardian", f"Codex CLI not found:\n{CODEX_CLI_PATH}",
-                                 parent=self.root)
+    def open_claude(self) -> None:
+        try:
+            resolve_claude_cli()
+        except ClaudeUnavailable as exc:
+            messagebox.showerror("Python Guardian", str(exc), parent=self.root)
             return
         prompt = (
             f"A Python Guardian run failed. Read the report at {self.path}. "
             "Start by summarizing the evidence and proposed plan. Do not edit anything until "
             "we discuss and I approve the plan."
         )
-        command = [str(CODEX_CLI_PATH), "-C", self.job["project"], "-s", "workspace-write",
-                   "-a", "on-request", "--no-alt-screen", prompt]
         try:
+            command = interactive_command(self.job["project"], prompt)
             subprocess.Popen(command, cwd=self.job["project"],
                              creationflags=subprocess.CREATE_NEW_CONSOLE)
-        except OSError as exc:
-            messagebox.showerror("Python Guardian", f"Could not open Codex:\n{exc}",
+        except (OSError, ClaudeUnavailable) as exc:
+            messagebox.showerror("Python Guardian", f"Could not open Claude Code:\n{exc}",
                                  parent=self.root)
             return
-        self.status.set("Opened a Codex session with the crash report and project context.")
+        self.status.set("Opened a Claude Code session with the crash report and project context.")
 
     def run(self) -> None:
         self.root.mainloop()

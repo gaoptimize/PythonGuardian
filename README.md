@@ -1,111 +1,109 @@
-# Python Guardian for Windows 11
+# Python Guardian for Windows 11 (Claude Code branch)
 
-Current-user Explorer commands for every `.py` and `.pyw` file on this machine.
+> **⚠️ Experimental / untested pre-release.** This is branch **#3**, the Claude
+> Code variant. It has **not** been run end to end against a live `claude` CLI.
+> Flag names, JSON field names, the CLI install path, and auth behavior are
+> transcribed from the documented Claude Code headless interface and are expected
+> to need correction once a real supervised run is observed. The **stable, tested**
+> supervision path is the OpenAI Codex build on **`main`**; this branch does not
+> modify or replace it. See [readme.txt](readme.txt) for the testing checklist.
 
-Project home and releases: <https://github.com/gaoptimize/PythonGuardian>
+This is the **`claude-build` branch**: Python Guardian with **Claude Code**
+(Anthropic) supervision, mirroring the Grok Build variant on `grok-build`.
+
+| Branch | Supervising agent | Status |
+|--------|-------------------|--------|
+| `main` | OpenAI Codex | Released / tested |
+| `grok-build` | Grok Build (xAI) | Community branch |
+| `claude-build` (this) | Claude Code (Anthropic) | **Untested pre-release** |
+
+Project home: <https://github.com/gaoptimize/PythonGuardian>
+
+## Requirements
+
+- Windows 11, Python 3.10+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI installed
+  (`claude` on `PATH`, or set `PYTHON_GUARDIAN_CLAUDE` to the `claude`
+  executable):
+
+  ```powershell
+  npm install -g @anthropic-ai/claude-code   # or the native installer
+  ```
+- Authentication: `ANTHROPIC_API_KEY` set, **or** a prior interactive `claude`
+  sign-in. Headless supervision cannot complete a browser login mid-run.
+
+## Install
+
+```powershell
+git clone -b claude-build https://github.com/gaoptimize/PythonGuardian.git
+cd PythonGuardian
+.\Install-PythonGuardian.ps1
+```
+
+That installs for the current Windows user (default location
+`%LOCALAPPDATA%\Programs\PythonGuardian`). The installer creates a private
+Python environment for the Guardian broker and verifies that Claude Code is
+available on the machine. No AI-agent packages are pip-installed into the
+Guardian venv — Claude Code is used as an external CLI.
+
+**Recommended while this branch is untested:** install and exercise it inside a
+disposable **Windows Sandbox** so the registry verbs and venv never touch your
+real machine or your working Codex install.
 
 ## Use
 
-Right-click a Python file, choose **Show more options**, then
-**Run Python with arguments…**.
+Right-click a Python file → **Show more options** →
+**Run under Claude Code supervision…**.
 
-For an observed run, choose **Run under Codex supervision…**. A single resident
-Python Guardian broker queues all launches; it does not create a new Codex for
-every script. Guardian performs a read-only preflight, launches the target in
-its selected interpreter, injects its dependency-free PANIC crash observer
-into that child only, and opens a copyable Markdown postmortem after a failure.
-Guardian also observes unhandled worker-thread, asyncio-loop, and unraisable
-exceptions even when the Python process itself later returns exit code zero.
-
-The crash window offers two response paths:
-
-- **Try a bounded repair** — Codex plans read-only, edits only isolated copies of
-  at most twelve project files, and Guardian compile-checks and checkpoints the
-  result before applying it. The user chooses whether to retry and can undo.
-- **Work with Codex** — opens an interactive Codex console in the project with
-  the evidence path and a discuss-before-editing handoff prompt.
-
-Preflights are cached by script content. Codex threads are durable per project,
-and duplicate crash fingerprints reuse an existing diagnosis. Jobs, evidence,
-and reports live under `%LOCALAPPDATA%\PythonGuardian`.
-
-## PowerShell and automation
-
-The installer adds `PyGuard` to the current user's command path:
+Or from PowerShell after install:
 
 ```powershell
 PyGuard .\program.py
 PyGuard --yes .\program.py --input data.csv
-PyGuard --no-preflight --detach .\long_job.py
 ```
 
-The default command shows a preflight and asks before launching. `--yes` makes
-that approval non-interactive for scripts and other AI agents. `pyguardian` is
-provided as an equivalent alias. Run `PyGuard --help` for all controls.
+Crash response options:
 
-The launcher parses source with Python's `ast` module; it does not import the
-selected script. Conventional `argparse` fields become text inputs, checkboxes,
-or choice lists. Dynamic parsers, Click, Typer, and hand-written `sys.argv`
-parsing remain available through **Additional/raw arguments**.
+- **Try a bounded repair** — Claude plans, edits only isolated copies (≤12 files);
+  Guardian compile-checks, checkpoints, and can undo.
+- **Work with Claude Code…** — opens an interactive Claude session on the project
+  with the crash report path.
 
-Interpreter selection prefers a nearby `.venv`, `venv`, or `<project>_venv`,
-then falls back to the Python installation hosting the launcher.
+Jobs and evidence live under `%LOCALAPPDATA%\PythonGuardian`.
 
-File and directory Browse dialogs start in the selected script's directory.
-When a retained console finishes, its recent screen transcript is saved under
-`%LOCALAPPDATA%\PythonFileLauncher\logs`. Press `C` (or `Ctrl+C` at the
-post-run prompt) to copy that transcript, or `O` to open the log.
+## How this branch works
 
-## Install or remove
+| Concern | Behavior on `claude-build` |
+|---------|--------------------------|
+| Agent | Local Claude Code CLI (`claude`) |
+| Runtime install | Private broker venv + Claude Code path check |
+| Preflight / postmortem | Headless `claude -p --output-format json` (prompt on stdin), read-only tool allowlists + `--permission-mode plan` |
+| Repair | Headless Claude in an isolated workspace with a network-denied tool set, then Guardian validation |
+| Interactive handoff | Claude Code TUI |
+| IPC names | `PythonGuardianClaude*` |
 
-```powershell
-.\Install-PythonGuardian.ps1
-```
-
-The Guardian uses a dedicated virtual environment. The runtime installer pins
-the tested SDK/CLI pair and does not change any global Python installation. The
-default program location is `%LOCALAPPDATA%\Programs\PythonGuardian`.
-
-Guardian lifecycle/status:
-
-`guardian_venv\Scripts\python.exe guardian_ctl.py status`
-
-Uninstall from **Windows Settings → Apps → Installed apps → Python Guardian**.
-Crash evidence is retained unless the user removes it separately.
-
-Registration is under
-`HKCU\Software\Classes\SystemFileAssociations\{.py,.pyw}\shell`, so no
-administrator rights are required and changing the default Python editor does
-not remove the verb.
+Do not install both `main` and `claude-build` on the same machine at once
+without uninstalling one first: the pipe/mutex names differ (so the brokers
+won't collide), but the default install directory and the
+`%LOCALAPPDATA%\PythonGuardian` evidence directory are shared and unverified for
+co-installation.
 
 ## Limits
 
-- Static inspection cannot fully reconstruct arguments assembled dynamically.
-- The Windows 11 primary context menu requires a packaged `IExplorerCommand`
-  extension. This lightweight registry verb appears under **Show more options**.
-- The selected program still owns final validation of all arguments.
-- Guardian diagnosis is advisory. Preflight and postmortem analysis are
-  read-only. A bounded repair occurs only after explicit user confirmation.
+- **This branch is unverified end to end.** The read-only and repair boundaries
+  below are *intended* behavior that depends on Claude Code honoring the
+  permission and tool flags this build passes — not yet confirmed on a live run.
+- Diagnosis is intended to be read-only. Repair requires explicit confirmation
+  and stays project-scoped with undo. Claude tool allowlists are meant to enforce
+  the repair boundary; Guardian still owns checkpoints, compile checks, and
+  apply/undo.
 
 ## Author and license
 
 Copyright (c) 2026 Thomas M. Schaefer
 ([Tom@6NowPossibleThings.ai](mailto:Tom@6NowPossibleThings.ai)).
 
-Built with OpenAI Codex.
+Supervised analysis powered by Claude Code (Anthropic).
 
-Python Guardian is released under the [MIT License](LICENSE). OpenAI Codex and
-other dependencies remain subject to their respective terms and licenses.
-
-## Building from source
-
-Requirements: Windows 11, Python 3.10+, PowerShell, and internet access for the
-isolated PyInstaller build environment.
-
-```powershell
-.\Build-Release.ps1
-```
-
-Artifacts are written to `dist\`. The build creates a portable ZIP, a
-self-contained setup EXE, and `SHA256SUMS.txt`. See [SECURITY.md](SECURITY.md),
-[PRIVACY.md](PRIVACY.md), and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+Released under the [MIT License](LICENSE). Claude Code and other dependencies
+remain subject to their own terms.

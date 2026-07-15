@@ -43,9 +43,9 @@ def interpreter_candidates(script: Path) -> list[Path]:
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="PyGuard",
-        description="Run a Python file under resident Codex/PANIC supervision.",
+        description="Run a Python file under resident Claude Code/PANIC supervision.",
     )
-    parser.add_argument("--version", action="version", version="PyGuard 0.1.0")
+    parser.add_argument("--version", action="version", version="PyGuard 0.3.0")
     parser.add_argument("-p", "--python", dest="interpreter",
                         help="target Python interpreter (nearby virtual environments are preferred)")
     parser.add_argument("--keep", choices=("always", "error", "never"), default="error",
@@ -53,7 +53,7 @@ def main() -> int:
     parser.add_argument("-y", "--yes", action="store_true",
                         help="non-interactive approval after preflight; intended for automation")
     parser.add_argument("--no-preflight", action="store_true",
-                        help="submit immediately without a Codex preflight")
+                        help="submit immediately without a Claude Code preflight")
     parser.add_argument("--detach", action="store_true",
                         help="print the job ID and return without waiting")
     parser.add_argument("--timeout", type=float, default=0,
